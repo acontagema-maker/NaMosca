@@ -1,0 +1,17 @@
+name: Build NaMosca
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ilammy/msvc-dev-cmd@v1
+      - name: Compilar
+        shell: cmd
+        run: cl /nologo /O1 /MT /utf-8 /EHsc NaMosca.cpp /link /SUBSYSTEM:WINDOWS /OUT:NaMosca.exe gdiplus.lib comdlg32.lib psapi.lib user32.lib gdi32.lib
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NaMosca
+          path: NaMosca.exe
